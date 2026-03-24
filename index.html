@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Index</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f0f8ff;
+    }
+    h1 {
+      color: #333;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to the Quiz!</h1>
+  <p>Please enter your name to start:</p>
+  <input type="text" id="username" placeholder="Enter your name" />
+  <br>
+  <span id="error" class="error"></span>
+  <br>
+  <button id="startBtn" disabled>Start Quiz</button>
+
+  <script>
+    const usernameInput = document.getElementById('username');
+    const startBtn = document.getElementById('startBtn');
+    const errorMsg = document.getElementById('error');
+
+    usernameInput.addEventListener('input', () => {
+      const name = usernameInput.value.trim();
+      const nameRegex = /^[A-Za-z]+$/; // Only letters allowed
+
+      if (nameRegex.test(name)) {
+        errorMsg.textContent = "";
+        startBtn.disabled = false;
+      } else {
+        errorMsg.textContent = "Name must contain only letters (no numbers or symbols).";
+        startBtn.disabled = true;
+      }
+    });
+
+    startBtn.addEventListener('click', () => {
+      alert("Welcome " + usernameInput.value + "! Starting the quiz...");
+    
+      window.location.href = "stg.html"; 
+    });
+  </script>
+</body>
+

@@ -1,0 +1,347 @@
+<HTML>
+<head>
+  <title>General Knowledge Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 20px;
+      background: linear-gradient(to right, #f9f9f9, #eef2f3);
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    .quiz-container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #fdfdfd;
+      border-radius: 8px;
+      border-left: 5px solid #2c3e50;
+      display: none;
+      animation: fadeIn 0.5s ease-in;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .question p {
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 20px;
+      text-align: center;
+    }
+    .correct { color: green; }
+    .wrong { color: red; }
+    button {
+      padding: 10px 20px;
+      background: #2c3e50;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px 5px;
+    }
+    button:hover { background: #34495e; }
+    #timer {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #e74c3c;
+      text-align: center;
+    }
+    #progressBar {
+      width: 100%;
+      background: #ddd;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+    #progress {
+      height: 10px;
+      width: 0%;
+      background: #2c3e50;
+      border-radius: 5px;
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <h1>✨ General Knowledge Quiz ✨</h1>
+<div class="quiz-container">
+  <div id="timer"></div>
+  <div id="progressBar"><div id="progress"></div></div>
+
+  <form id="quizForm" onsubmit="return false;">
+    <div class="question">
+      <p>1. What is the capital of France?</p>
+      <label><input type="radio" name="q1" value="London"> London</label>
+      <label><input type="radio" name="q1" value="Paris"> Paris</label>
+      <label><input type="radio" name="q1" value="Rome"> Rome</label>
+    </div>
+
+      <div class="question">
+        <p>2. Who wrote 'Hamlet'?</p>
+        <label><input type="radio" name="q2" value="Charles Dickens"> Charles Dickens</label>
+        <label><input type="radio" name="q2" value="William Shakespeare"> William Shakespeare</label>
+        <label><input type="radio" name="q2" value="Leo Tolstoy"> Leo Tolstoy</label>
+      </div>
+
+     <div class="question">
+  <p>3. Which planet is known as the Red Planet?</p>
+  <label><input type="radio" name="q3" value="Mars"> Mars</label>
+  <label><input type="radio" name="q3" value="Venus"> Venus</label>
+  <label><input type="radio" name="q3" value="Jupiter"> Jupiter</label>
+</div>
+
+<div class="question">
+  <p>4. How many planets are there in our solar system?</p>
+  <label><input type="radio" name="q4" value="8"> 8</label>
+  <label><input type="radio" name="q4" value="9"> 9</label>
+  <label><input type="radio" name="q4" value="7"> 7</label>
+</div>
+
+<div class="question">
+  <p>5. Which country has the longest ever constitution?</p>
+  <label><input type="radio" name="q5" value="India"> India</label>
+  <label><input type="radio" name="q5" value="America"> America</label>
+  <label><input type="radio" name="q5" value="UK"> UK</label>
+</div>
+
+<div class="question">
+  <p>6. Which is the longest river in Latin America?</p>
+  <label><input type="radio" name="q6" value="Parana"> Parana</label>
+  <label><input type="radio" name="q6" value="Nile"> Nile</label>
+  <label><input type="radio" name="q6" value="Amazon"> Amazon</label>
+</div>
+
+<div class="question">
+  <p>7. Who developed Calculus?</p>
+  <label><input type="radio" name="q7" value="Newton"> Newton</label>
+  <label><input type="radio" name="q7" value="Albert"> Albert</label>
+  <label><input type="radio" name="q7" value="Ramanujan"> Ramanujan</label>
+</div>
+
+    <div class="question">
+  <p>8. Which South American country has two capitals, and what are they?</p>
+  <label><input type="radio" name="q8" value="La Paz and Sucre"> La Paz and Sucre</label>
+  <label><input type="radio" name="q8" value="Buenos Aires"> Buenos Aires</label>
+  <label><input type="radio" name="q8" value="Brasilia and Lima"> Brasilia and Lima</label>
+</div>
+
+<div class="question">
+  <p>9. The Treaty of Tordesillas (1494) divided the newly discovered lands outside Europe between which two countries?</p>
+  <label><input type="radio" name="q9" value="Spain and Portugal"> Spain and Portugal</label>
+  <label><input type="radio" name="q9" value="Germany and Belgium"> Germany and Belgium</label>
+  <label><input type="radio" name="q9" value="France and Italy"> France and Italy</label>
+</div>
+
+<div class="question">
+  <p>10. What is the only metal that is liquid at room temperature?</p>
+  <label><input type="radio" name="q10" value="Mercury"> Mercury</label>
+  <label><input type="radio" name="q10" value="Iron"> Iron</label>
+  <label><input type="radio" name="q10" value="Copper"> Copper</label>
+</div>
+
+<div class="question">
+  <p>11. The epic poem Mahabharata is said to be how many times longer than Homer’s Iliad and Odyssey combined?</p>
+  <label><input type="radio" name="q11" value="10x"> 10x</label>
+  <label><input type="radio" name="q11" value="1x"> 1x</label>
+  <label><input type="radio" name="q11" value="5x"> 5x</label>
+</div>
+
+    <div class="question">
+  <p>12. Which African nation was never formally colonized by a European power, though it was occupied briefly during World War II?</p>
+  <label><input type="radio" name="q12" value="South Africa"> South Africa</label>
+  <label><input type="radio" name="q12" value="Ethiopia"> Ethiopia</label>
+  <label><input type="radio" name="q12" value="Sudan"> Sudan</label>
+</div>
+
+<div class="question">
+  <p>13. The Bretton Woods Conference in 1944 led to the creation of which major international financial institution?</p>
+  <label><input type="radio" name="q13" value="IMF"> IMF</label>
+  <label><input type="radio" name="q13" value="World Bank"> World Bank</label>
+  <label><input type="radio" name="q13" value="AXF"> AXF</label>
+</div>
+
+<div class="question">
+  <p>14. What is the name of the NASA mission to study Jupiter’s moon Europa?</p>
+  <label><input type="radio" name="q14" value="Europa Observer"> Europa Observer</label>
+  <label><input type="radio" name="q14" value="Europa Finder"> Europa Finder</label>
+  <label><input type="radio" name="q14" value="Europa Clipper"> Europa Clipper</label>
+</div>
+  
+<div class="question">
+  <p>15. Which element has the chemical symbol 'O'?</p>
+  <label><input type="radio" name="q15" value="Oxygen"> Oxygen</label>
+  <label><input type="radio" name="q15" value="Gold"> Gold</label>
+  <label><input type="radio" name="q15" value="Osmium"> Osmium</label>
+</div>
+
+<div class="question">
+  <p>16. Who was the first person to walk on the Moon?</p>
+  <label><input type="radio" name="q16" value="Buzz Aldrin"> Buzz Aldrin</label>
+  <label><input type="radio" name="q16" value="Neil Armstrong"> Neil Armstrong</label>
+  <label><input type="radio" name="q16" value="Yuri Gagarin"> Yuri Gagarin</label>
+</div>
+
+<div class="question">
+  <p>17. Which is the largest desert in the world?</p>
+  <label><input type="radio" name="q17" value="Sahara"> Sahara</label>
+  <label><input type="radio" name="q17" value="Gobi"> Gobi</label>
+  <label><input type="radio" name="q17" value="Antarctic Desert"> Antarctic Desert</label>
+</div>
+
+<div class="question">
+  <p>18. In computing, what does 'HTTP' stand for?</p>
+  <label><input type="radio" name="q18" value="HyperText Transfer Protocol"> HyperText Transfer Protocol</label>
+  <label><input type="radio" name="q18" value="High Tech Transfer Process"> High Tech Transfer Process</label>
+  <label><input type="radio" name="q18" value="Hyperlink Text Transmission Path"> Hyperlink Text Transmission Path</label>
+</div>
+
+<div class="question">
+  <p>19. Which artist painted the Mona Lisa?</p>
+  <label><input type="radio" name="q19" value="Leonardo da Vinci"> Leonardo da Vinci</label>
+  <label><input type="radio" name="q19" value="Michelangelo"> Michelangelo</label>
+  <label><input type="radio" name="q19" value="Raphael"> Raphael</label>
+</div>
+
+<div class="question">
+  <p>20. What is the largest mammal on Earth?</p>
+  <label><input type="radio" name="q20" value="Elephant"> Elephant</label>
+  <label><input type="radio" name="q20" value="Blue Whale"> Blue Whale</label>
+  <label><input type="radio" name="q20" value="Giraffe"> Giraffe</label>
+</div>
+
+<button type="button" id="backBtn">Back</button>
+    <button type="button" id="nextBtn">Next</button>
+  </form>
+</div>
+
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    let currentQuestion = 0;
+    const questions = document.querySelectorAll(".question");
+    const nextBtn = document.getElementById("nextBtn");
+    const backBtn = document.getElementById("backBtn");
+    const timerDisplay = document.getElementById("timer");
+    const progressBar = document.getElementById("progress");
+    let timer;
+    let timeLeft = 20;
+    let useTimer = true;
+
+    function showQuestion(index) {
+      questions.forEach((q, i) => q.style.display = i === index ? "block" : "none");
+      updateProgress(index);
+      resetTimer();
+    }
+
+    function updateProgress(index) {
+      const percent = ((index+1)/questions.length)*100;
+      progressBar.style.width = percent + "%";
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      if (useTimer) {
+        timeLeft = 20;
+        timerDisplay.innerText = "⏳ Time left: " + timeLeft + "s";
+        timer = setInterval(() => {
+          timeLeft--;
+          timerDisplay.innerText = "⏳ Time left: " + timeLeft + "s";
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            nextQuestion();
+          }
+        }, 1000);
+      } else {
+        timerDisplay.innerText = "";
+      }
+    }
+
+    function nextQuestion() {
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    showQuestion(currentQuestion);
+  } else {
+    checkAnswers();
+  }
+}
+
+function backQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    showQuestion(currentQuestion);
+  }
+}
+
+nextBtn.addEventListener("click", nextQuestion);
+backBtn.addEventListener("click", backQuestion);
+
+function checkAnswers() {
+  clearInterval(timer);
+      let score = 0;
+      const answers = {
+  q1: "Paris",
+  q2: "William Shakespeare",
+  q3: "Mars",
+  q4: "8",
+  q5: "India",
+  q6: "Amazon",
+  q7: "Newton",
+  q8: "La Paz and Sucre",
+  q9: "Spain and Portugal",
+  q10: "Mercury",
+  q11: "10x",
+  q12: "Ethiopia",
+  q13: "IMF",
+  q14: "Europa Clipper",
+  q15: "Oxygen",
+  q16: "Neil Armstrong",
+  q17: "Antarctic Desert",
+  q18: "HyperText Transfer Protocol",
+  q19: "Leonardo da Vinci",
+  q20: "Blue Whale"
+};
+
+      for (let q in answers) {
+        const selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected) {
+          if (selected.value === answers[q]) {
+            score++;
+            selected.parentElement.classList.add("correct");
+          } else {
+            selected.parentElement.classList.add("wrong");
+          }
+        }
+      }
+
+      const total = Object.keys(answers).length;
+      const percent = Math.round((score/total)*100);
+      document.getElementById("result").innerHTML =
+        `🎉 You scored <span class="correct">${score}</span> out of ${total} (${percent}%)` +
+        (percent >= 70 ? "Great job, Well done! 🌟" : "Oops, keep practicing, you’ll get there!👏");
+    }
+
+    // Start quiz
+    showQuestion(currentQuestion);
+  </script>
+</body>
+</html>
